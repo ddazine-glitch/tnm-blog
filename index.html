@@ -99,7 +99,7 @@ textarea{min-height:96px;resize:vertical}
   </ol>
   <ol class="steps" id="stepsOpen" style="display:none">
     <li><b>1.</b> ChatGPT가 열리면 입력칸 옆 <b>[+]</b> 로 시술 사진과 <b>매장 사진</b>(아래 [매장 사진 저장]으로 받아 둔 것)을 올리고 보냅니다.</li>
-    <li><b>2.</b> 입력칸이 비어 있으면 <b>길게 눌러 [붙여넣기]</b> 합니다.</li>
+    <li><b>2.</b> 입력칸이 비어 있으면 폰은 <b>길게 눌러 [붙여넣기]</b>, PC는 <b>Ctrl+V</b> 합니다.</li>
     <li><b>3.</b> 나온 본문을 네이버 블로그에 붙이고, 📷 자리에 사진을 넣습니다.</li>
   </ol>
   <div class="sub-row">
@@ -154,7 +154,14 @@ photoInput.onchange = () => {
   const n = photoInput.files.length;
   document.getElementById("photoCount").textContent = n ? ("✅ " + n + "장 골랐어요") : "아직 안 골랐어요";
 };
+function isPhone(){
+  // PC(윈도우·맥)에서는 공유 창에 ChatGPT가 없으므로 폰·태블릿에서만 공유를 쓴다
+  const ua = navigator.userAgent || "";
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+      || !!(navigator.userAgentData && navigator.userAgentData.mobile);
+}
 function canShareFiles(){
+  if (!isPhone()) return false;
   try { return !!(navigator.canShare && navigator.canShare({files: [new File(["x"], "t.jpg", {type: "image/jpeg"})]})); }
   catch(e) { return false; }
 }
@@ -265,7 +272,8 @@ function ready(){
 }
 
 function openChatGPT(text){
-  copyText(text).then(ok => say(ok ? "요청을 복사해 두었어요. ChatGPT 입력칸이 비어 있으면 길게 눌러 [붙여넣기] 하세요."
+  const pasteHow = isPhone() ? "길게 눌러 [붙여넣기]" : "클릭하고 Ctrl+V";
+  copyText(text).then(ok => say(ok ? "요청을 복사해 두었어요. ChatGPT 입력칸이 비어 있으면 " + pasteHow + " 하세요. 시술 사진과 매장 사진은 입력칸 옆 [+]로 올려 주세요."
                                    : "ChatGPT를 열었어요. 입력칸이 비어 있으면 [요청만 복사하기]를 누른 뒤 붙여넣기 하세요.", true));
   window.open("https://chatgpt.com/?q=" + encodeURIComponent(text), "_blank");
 }
