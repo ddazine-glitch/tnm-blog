@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAFAF9">
 <title>톤앤매너 블로그 글쓰기</title>
@@ -30,13 +30,13 @@ body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Goth
   font-size:17px;line-height:1.7;letter-spacing:.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
 .icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-header{padding:36px 20px 26px;text-align:center;border-bottom:1px solid var(--border);background:var(--card)}
+header{padding:calc(36px + env(safe-area-inset-top)) 20px 26px;text-align:center;border-bottom:1px solid var(--border);background:var(--card)}
 .amp{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:56px;line-height:1;color:var(--ink)}
 .brand{margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.32em;color:var(--muted)}
 header h1{margin:14px 0 0;font-size:24px;font-weight:700;letter-spacing:-.01em}
 .flow{margin:6px 0 0;color:var(--muted);font-size:16px}
 
-main{max-width:600px;margin:0 auto;padding:24px 16px 72px}
+main{max-width:600px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) calc(72px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
   padding:22px 20px;margin-bottom:20px;box-shadow:var(--shadow)}
@@ -57,8 +57,10 @@ main{max-width:600px;margin:0 auto;padding:24px 16px 72px}
   cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .1s var(--ease)}
 .btn:hover{border-color:var(--ink)}
-.btn:active{transform:scale(.98)}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:scale(.98);background-color:#F5F5F4}
+.btn.on:active,.go:active{background-color:#000}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,label.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .name-btn{font-size:18px;padding:10px 6px}
 .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
@@ -75,7 +77,7 @@ input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);
   transition:border-color .2s var(--ease),background-color .2s var(--ease)}
 input:hover,textarea:hover{border-color:#A8A29E}
 input:focus,textarea:focus{background:#fff;border-color:var(--ink)}
-input::placeholder,textarea::placeholder{color:#8A8580}
+input::placeholder,textarea::placeholder{color:#78716C}
 textarea{min-height:104px;resize:vertical}
 
 .photo-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -89,7 +91,7 @@ textarea{min-height:104px;resize:vertical}
 .go{width:100%;min-height:58px;font-size:19px;font-weight:700;background:var(--ink);color:#fff;border-color:var(--ink)}
 .go:hover{background:#000;border-color:#000}
 .sub-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.sub-row .btn{font-size:16px}
+.sub-row .btn{font-size:16px;padding:10px 8px;white-space:nowrap}
 
 .steps{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--border)}
 .steps li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
@@ -143,7 +145,7 @@ footer{text-align:center;color:#A8A29E;font-size:13px;letter-spacing:.2em;paddin
   <textarea id="story" placeholder="예: 30대 직장인, 곱슬이 심해서 아침마다 고데기 / 정수리가 자꾸 꺼짐"></textarea>
   <label for="photos">시술 사진 <small>(여러 장 고를 수 있어요)</small></label>
   <div class="photo-row">
-    <label class="btn" for="photos"><svg class="icon"><use href="#i-camera"/></svg>사진 고르기</label>
+    <label class="btn" for="photos" role="button" tabindex="0" id="photoBtn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg>사진 고르기</label>
     <span id="photoCount" role="status">아직 안 골랐어요</span>
   </div>
   <input id="photos" type="file" accept="image/*" multiple style="display:none">
@@ -153,7 +155,7 @@ footer{text-align:center;color:#A8A29E;font-size:13px;letter-spacing:.2em;paddin
 <section class="card" aria-labelledby="h3t">
   <div class="head"><span class="num">3</span><h2 id="h3t">ChatGPT로 보내기</h2></div>
   <p class="desc">내 말투·예약 링크가 담긴 요청과 <b>시술 사진 + 우리 매장 사진</b>이 함께 갑니다.</p>
-  <button type="button" class="btn go" id="go"><svg class="icon"><use href="#i-send"/></svg>ChatGPT로 보내기</button>
+  <button type="button" class="btn go" id="go"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>ChatGPT로 보내기</button>
   <div id="msg" class="msg" role="status" aria-live="polite"></div>
   <ol class="steps" id="stepsShare">
     <li><span class="n">1</span><span>공유 창이 뜨면 <b>ChatGPT</b>를 누릅니다.</span></li>
@@ -166,8 +168,8 @@ footer{text-align:center;color:#A8A29E;font-size:13px;letter-spacing:.2em;paddin
     <li><span class="n">3</span><span>나온 본문을 네이버 블로그에 붙이고, 사진 표시 자리에 사진을 넣습니다.</span></li>
   </ol>
   <div class="sub-row">
-    <button type="button" class="btn" id="copyOnly"><svg class="icon"><use href="#i-copy"/></svg>요청만 복사</button>
-    <button type="button" class="btn" id="saveShop"><svg class="icon"><use href="#i-download"/></svg>매장 사진 저장</button>
+    <button type="button" class="btn" id="copyOnly"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>요청만 복사</button>
+    <button type="button" class="btn" id="saveShop"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>매장 사진 저장</button>
   </div>
 </section>
 
@@ -194,7 +196,7 @@ function pick(name){
   picked = DATA.designers.find(d => d.name === name) || null;
   document.querySelectorAll(".name-btn").forEach(b => b.classList.toggle("on", b.dataset.name === name));
   const p = document.getElementById("picked");
-  if (picked) { p.className = "picked"; p.innerHTML = '<svg class="icon"><use href="#i-check"/></svg>'; p.append(picked.title + " (" + picked.store + ")"); }
+  if (picked) { p.className = "picked"; p.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>'; p.append(picked.title + " (" + picked.store + ")"); }
   try { localStorage.setItem("tnm_designer", name); } catch(e) {}
   if (picked) loadShop(picked.store);
 }
@@ -206,7 +208,7 @@ const shopCache = {};
 function loadShop(st){
   const note = document.getElementById("shopNote");
   const list = SHOP_PHOTOS[st] || [];
-  note.innerHTML = '<svg class="icon"><use href="#i-store"/></svg>'; note.append(st + " 매장 사진 " + list.length + "장이 배경 참고용으로 같이 갑니다.");
+  note.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-store"/></svg>'; note.append(st + " 매장 사진 " + list.length + "장이 배경 참고용으로 같이 갑니다.");
   if (shopCache[st]) return;
   shopCache[st] = Promise.all(list.map((u, i) => fetch(u).then(r => r.ok ? r.blob() : null)
       .then(b => b ? new File([b], "매장참고_" + st + "_" + (i+1) + ".jpg", {type: "image/jpeg"}) : null)
@@ -214,6 +216,7 @@ function loadShop(st){
   shopCache[st].then(fs => { shopCache[st + "_ready"] = fs; });
 }
 const photoInput = document.getElementById("photos");
+document.getElementById("photoBtn").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); photoInput.click(); } });
 photoInput.onchange = () => {
   const n = photoInput.files.length;
   const pc = document.getElementById("photoCount"); pc.textContent = n ? (n + "장 골랐어요") : "아직 안 골랐어요"; pc.classList.toggle("has", n > 0);
